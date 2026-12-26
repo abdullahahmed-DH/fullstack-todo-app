@@ -16,10 +16,10 @@ const DebouncedInput = ({
   const [localValue, setLocalValue] = useState(value);
   const [previousValue, setPreviousValue] = useState(value);
 
-  //   if (value !== previousValue) {
-  //     setPreviousValue(value);
-  //     setLocalValue(value);
-  //   }
+  if (value !== previousValue) {
+    setPreviousValue(value);
+    setLocalValue(value);
+  }
 
   useEffect(() => {
     // Search from 4 characters; anything shorter clears the search.
