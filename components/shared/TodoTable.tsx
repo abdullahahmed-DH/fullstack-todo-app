@@ -6,10 +6,13 @@ import { DataTable } from "./DataTable";
 import type { DataTableFeatures } from "./data-table-features";
 import DebouncedInput from "./DebouncedInput";
 import { useRouter } from "next/navigation";
+import EditTodoDialog from "./EditTodoDialog";
+import DeleteTodoButton from "./DeleteTodoButton";
 
 export interface TodoRow {
   id: string;
   title: string;
+  body: string;
   completed: boolean;
   /** ISO date (YYYY-MM-DD), so it sorts correctly as text. */
   createdAt: string;
@@ -39,6 +42,18 @@ const columns: ColumnDef<DataTableFeatures, TodoRow>[] = [
     accessorKey: "createdAt",
     header: "Created",
     sortFn: "text",
+  },
+  {
+    id: "actions",
+    header: "Actions",
+    enableSorting: false,
+
+    cell: ({ row }) => (
+      <div className=" w-full flex items-center gap-2">
+        <EditTodoDialog todo={row.original} />
+        <DeleteTodoButton id={row.original.id} />
+      </div>
+    ),
   },
 ];
 

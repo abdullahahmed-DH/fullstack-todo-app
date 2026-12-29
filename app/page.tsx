@@ -5,6 +5,7 @@ import { getTodos } from "@/actions/todo-actions";
 import { AddTodoDialog } from "@/components/shared/AddTodoDialog";
 import Header from "@/components/shared/Header";
 import { TodoTable } from "@/components/shared/TodoTable";
+import { Spinner } from "@/components/ui/spinner";
 
 async function Todos({
   searchParams,
@@ -31,7 +32,7 @@ export default function Home({ searchParams }: PageProps<"/">) {
         </div>
 
         <Suspense
-          fallback={<p className="text-muted-foreground">Loading todos...</p>}
+          fallback={<Spinner className="mx-auto mt-8 h-8 w-8 text-primary" />}
         >
           <Todos searchParams={searchParams} />
         </Suspense>
